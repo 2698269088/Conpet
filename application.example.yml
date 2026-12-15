@@ -1,0 +1,72 @@
+# 本模板已内置到 Jar；首次运行会自动生成 application.yml。
+# 所有配置项也可被同名环境变量覆盖，例如 QQ_APP_ID、BOCHA_API_KEY。
+bot:
+  # 机器人名称，用于系统提示词、帮助文案和助手历史昵称；也可用环境变量 BOT_NAME 覆盖。
+  name: "Conpet"
+
+qq:
+  app-id: "your_app_id"
+  app-secret: "your_app_secret"
+  api-base-url: "https://api.bot.qq.com"
+
+database:
+  path: "./conpet.db"
+
+search:
+  default-provider: "bocha"
+  fallback-enabled: true
+  result-count: 5
+  bocha:
+    api-key: ""
+    base-url: "https://api.bochaai.com"
+  deepseek:
+    api-key: ""
+    base-url: "https://api.deepseek.com"
+
+security:
+  # 机器人管理员的 member_openid；群主和群管理员默认也有管理权限。
+  bot-admins: []
+
+runtime:
+  queue-capacity: 200
+  per-group-ai-queue: 10
+  command-threads: 4
+  ai-threads: 2
+  qq-timeout-seconds: 30
+  search-timeout-seconds: 20
+  model-timeout-seconds: 90
+  retry-attempts: 2
+  circuit-failure-threshold: 3
+  circuit-open-seconds: 60
+  ai-member-per-minute: 5
+  ai-group-per-minute: 20
+  search-group-per-minute: 5
+  qq-global-per-minute: 25
+  qq-group-per-minute: 15
+
+image:
+  enabled: true
+  max-images: 10
+  max-file-size-mb: 10
+  model:
+    # OpenAI 兼容接口；留空时复用 search.deepseek.api-key。
+    api-key: ""
+    base-url: "https://api.deepseek.com"
+    name: "deepseek-flash"
+    # 使用不支持图片输入的文本模型时设为 false，将自动走 OCR 降级。
+    supports-vision: true
+    # 默认关闭深度思考；可通过管理员指令 /深度思考 on|off 按群覆盖。
+    thinking-enabled: false
+    # auto 会按模型名和 base-url 识别 DeepSeek，其余按 OpenAI 兼容格式。
+    thinking-format: "auto"
+  ocr:
+    # 可选 tesseract（默认，本地）或 deepseek（云端）。
+    provider: "tesseract"
+    # 以下两项仅 DeepSeek OCR 使用；Key 留空时复用 search.deepseek.api-key。
+    api-key: ""
+    base-url: "https://api.deepseek.com"
+    # 以下三项仅本地 Tesseract 使用。
+    tessdata-path: "."
+    language: "chi_sim+eng"
+    # 缺少语言包时，从 tesseract-ocr/tessdata_fast 官方仓库下载一次。
+    auto-download: true
