@@ -1,0 +1,17 @@
+.env
+application.yml
+*.db
+*.db-shm
+*.db-wal
+*.traineddata
+*.tmp
+*.log
+*.log.gz
+data/
+tessdata/
+logs/
+target/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
